@@ -249,6 +249,7 @@ func (p *Provider) Configure(ctx context.Context, req provider.ConfigureRequest,
 func (p *Provider) Resources(_ context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
 		NewReservationResource,
+		NewDDRV2RequestResource,
 	}
 }
 
@@ -257,5 +258,6 @@ func (p *Provider) DataSources(_ context.Context) []func() datasource.DataSource
 	return []func() datasource.DataSource{
 		NewTokenValidationDataSource,
 		NewReservationDataSource,
+		NewV2RequestDataSource,
 	}
 }
